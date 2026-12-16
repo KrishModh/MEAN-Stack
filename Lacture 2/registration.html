@@ -1,182 +1,269 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration Form</title>
+    <title>Student Registration Form | Parul University</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <main class="page-wrapper">
+        <section class="form-card" aria-labelledby="form-title">
+            <header class="form-header">
+                <p class="university-badge">Parul University</p>
+                <h1 id="form-title">Student Registration Form</h1>
+                <p class="department-subtitle">Department of Computer Science &amp; Engineering</p>
+            </header>
 
-    <h1>Parul University</h1>
-    <h2>Student Registration Form</h2>
-    <p>Department of Computer Science & Engineering</p>
+            <form class="registration-form" action="#" method="post" enctype="multipart/form-data">
+                <!-- Personal Information Section -->
+                <fieldset class="form-section">
+                    <legend class="section-legend">Personal Information</legend>
 
-    <hr>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter full name"
+                                minlength="2"
+                                maxlength="100"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
 
-    <form action="#" method="post" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="enrollment">Enrollment Number <span class="required-mark" aria-hidden="true">*</span></label>
+                            <input
+                                type="text"
+                                id="enrollment"
+                                name="enrollment"
+                                placeholder="e.g., 2203031050001"
+                                minlength="5"
+                                maxlength="20"
+                                pattern="[A-Za-z0-9]+"
+                                title="Enter 5 to 20 alphanumeric characters"
+                                required
+                            >
+                        </div>
 
-        <fieldset>
-            <legend>Personal Information</legend>
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="student@paruluniversity.ac.in"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
 
-            <label for="name">Full Name:</label>
-            <input type="text" id="name" name="name"
-                   placeholder="Enter full name" required>
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number <span class="required-mark" aria-hidden="true">*</span></label>
+                            <input
+                                type="tel"
+                                id="mobile"
+                                name="mobile"
+                                placeholder="10-digit mobile number"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                title="Enter a valid 10-digit mobile number"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
 
-            <br><br>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input
+                                type="date"
+                                id="dob"
+                                name="dob"
+                                min="1980-01-01"
+                                max="2015-12-31"
+                            >
+                        </div>
 
-            <label for="enrollment">Enrollment Number:</label>
-            <input type="text" id="enrollment" name="enrollment"
-                   required>
+                        <div class="form-group">
+                            <span class="field-label">Gender <span class="required-mark" aria-hidden="true">*</span></span>
+                            <div class="option-group" role="radiogroup" aria-label="Gender">
+                                <label class="option-pill" for="male">
+                                    <input type="radio" id="male" name="gender" value="Male" required>
+                                    <span>Male</span>
+                                </label>
+                                <label class="option-pill" for="female">
+                                    <input type="radio" id="female" name="gender" value="Female">
+                                    <span>Female</span>
+                                </label>
+                                <label class="option-pill" for="other">
+                                    <input type="radio" id="other" name="gender" value="Other">
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                        </div>
 
-            <br><br>
+                        <div class="form-group form-group-full">
+                            <label for="address">Address</label>
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="3"
+                                maxlength="250"
+                                placeholder="Enter your current residential address"
+                            ></textarea>
+                        </div>
+                    </div>
+                </fieldset>
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+                <!-- Academic Information Section -->
+                <fieldset class="form-section">
+                    <legend class="section-legend">Academic Information</legend>
 
-            <br><br>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="branch">Branch <span class="required-mark" aria-hidden="true">*</span></label>
+                            <select id="branch" name="branch" required>
+                                <option value="">Select Branch</option>
+                                <option value="CSE">CSE</option>
+                                <option value="IT">IT</option>
+                                <option value="ECE">ECE</option>
+                                <option value="ME">Mechanical</option>
+                            </select>
+                        </div>
 
-            <label for="mobile">Mobile Number:</label>
-            <input type="tel" id="mobile" name="mobile"
-                   pattern="[0-9]{10}" maxlength="10" required>
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester" name="semester">
+                                <option value="5">5th Semester</option>
+                                <option value="6" selected>6th Semester</option>
+                                <option value="7">7th Semester</option>
+                                <option value="8">8th Semester</option>
+                            </select>
+                        </div>
 
-            <br><br>
+                        <div class="form-group">
+                            <label for="division">Division</label>
+                            <input
+                                type="text"
+                                id="division"
+                                name="division"
+                                value="6CSE6"
+                                readonly
+                            >
+                        </div>
 
-            <label for="dob">Date of Birth:</label>
-            <input type="date" id="dob" name="dob">
+                        <div class="form-group">
+                            <label for="github">GitHub Profile</label>
+                            <input
+                                type="url"
+                                id="github"
+                                name="github"
+                                placeholder="https://github.com/username"
+                                pattern="https?://.+"
+                                title="Enter a valid URL starting with http:// or https://"
+                            >
+                        </div>
 
-            <br><br>
+                        <div class="form-group form-group-full">
+                            <span class="field-label">Technical Skills</span>
+                            <div class="option-group" role="group" aria-label="Technical Skills">
+                                <label class="option-pill">
+                                    <input type="checkbox" name="skills" value="HTML">
+                                    <span>HTML</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="checkbox" name="skills" value="CSS">
+                                    <span>CSS</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="checkbox" name="skills" value="JavaScript">
+                                    <span>JavaScript</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="checkbox" name="skills" value="Python">
+                                    <span>Python</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="checkbox" name="skills" value="Java">
+                                    <span>Java</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="checkbox" name="skills" value="SQL">
+                                    <span>SQL</span>
+                                </label>
+                            </div>
+                        </div>
 
-            <label>Gender:</label>
+                        <div class="form-group form-group-full">
+                            <label for="resume">Upload Resume (PDF only)</label>
+                            <input
+                                type="file"
+                                id="resume"
+                                name="resume"
+                                accept=".pdf"
+                            >
+                        </div>
+                    </div>
+                </fieldset>
 
-            <input type="radio" id="male" name="gender" value="Male">
-            <label for="male">Male</label>
+                <!-- Account Information Section -->
+                <fieldset class="form-section">
+                    <legend class="section-legend">Account Information</legend>
 
-            <input type="radio" id="female" name="gender" value="Female">
-            <label for="female">Female</label>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="password">Password <span class="required-mark" aria-hidden="true">*</span></label>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Minimum 8 characters"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
 
-            <input type="radio" id="other" name="gender" value="Other">
-            <label for="other">Other</label>
+                        <div class="form-group">
+                            <label for="confirm">Confirm Password <span class="required-mark" aria-hidden="true">*</span></label>
+                            <input
+                                type="password"
+                                id="confirm"
+                                name="confirm"
+                                placeholder="Re-enter password"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+                    </div>
+                </fieldset>
 
-            <br><br>
+                <!-- Terms and Actions -->
+                <div class="form-consent">
+                    <label class="checkbox-label" for="terms">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <span>I agree to the terms and conditions. <span class="required-mark" aria-hidden="true">*</span></span>
+                    </label>
+                </div>
 
-            <label for="address">Address:</label><br>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
 
-            <textarea id="address" name="address"
-                      rows="4" cols="40"></textarea>
-
-        </fieldset>
-
-        <br>
-
-        <fieldset>
-            <legend>Academic Information</legend>
-
-            <label for="branch">Branch:</label>
-
-            <select id="branch" name="branch" required>
-                <option value="">Select Branch</option>
-                <option value="CSE">CSE</option>
-                <option value="IT">IT</option>
-                <option value="ECE">ECE</option>
-                <option value="ME">Mechanical</option>
-            </select>
-
-            <br><br>
-
-            <label for="semester">Semester:</label>
-
-            <select id="semester" name="semester">
-                <option value="5">5th Semester</option>
-                <option value="6" selected>6th Semester</option>
-                <option value="7">7th Semester</option>
-                <option value="8">8th Semester</option>
-            </select>
-
-            <br><br>
-
-            <label for="division">Division:</label>
-            <input type="text" id="division" name="division"
-                   value="6CSE6" readonly>
-
-            <br><br>
-
-            <label>Technical Skills:</label><br>
-
-            <label>
-                <input type="checkbox" name="skills" value="HTML"> HTML
-            </label>
-
-            <label>
-                <input type="checkbox" name="skills" value="CSS"> CSS
-            </label>
-
-            <label>
-                <input type="checkbox" name="skills" value="JavaScript"> JavaScript
-            </label>
-
-            <label>
-                <input type="checkbox" name="skills" value="Python"> Python
-            </label>
-
-            <label>
-                <input type="checkbox" name="skills" value="Java"> Java
-            </label>
-
-            <label>
-                <input type="checkbox" name="skills" value="SQL"> SQL
-            </label>
-
-            <br><br>
-
-            <label for="github">GitHub Profile:</label>
-            <input type="url" id="github" name="github"
-                   placeholder="https://github.com/username">
-
-            <br><br>
-
-            <label for="resume">Upload Resume:</label>
-            <input type="file" id="resume" name="resume" accept=".pdf">
-
-        </fieldset>
-
-        <br>
-
-        <fieldset>
-            <legend>Account Information</legend>
-
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password"
-                   minlength="8" required>
-
-            <br><br>
-
-            <label for="confirm">Confirm Password:</label>
-            <input type="password" id="confirm" name="confirm"
-                   minlength="8" required>
-
-        </fieldset>
-
-        <br>
-
-        <label>
-            <input type="checkbox" name="terms" required>
-            I agree to the terms and conditions.
-        </label>
-
-        <br><br>
-
-        <button type="submit">Register</button>
-        <button type="reset">Reset</button>
-
-    </form>
-
-    <hr>
-
-    <p>Department of CSE | Parul University</p>
-
+            <footer class="form-footer">
+                <p>Department of CSE &middot; Parul University</p>
+            </footer>
+        </section>
+    </main>
 </body>
 
 </html>
